@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -16,7 +15,7 @@ import org.barqos.connect.connect
 import org.barqos.connect.device.Pc
 
 /** The target of "Share": asks which computer when there are several, sends, and goes away. */
-class ShareActivity : AppCompatActivity() {
+class ShareActivity : Window() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         LinkService.start(this)

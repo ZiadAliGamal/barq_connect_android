@@ -131,6 +131,7 @@ class PcRegistry(
                 address = address.hostAddress,
                 isConnected = true,
                 takesInput = identity.canReceive(PacketTypes.MOUSEPAD_REQUEST),
+                language = identity.language,
             )
             entry.links.add(0, link)
             // The same id with another certificate is another device. It must not stay on when this one is paired, nor

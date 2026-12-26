@@ -44,6 +44,9 @@ import org.barqos.connect.ui.MainActivity
 
 /** Keeps the link up while the app is not on screen, and shows what the computers send. */
 class LinkService : Service() {
+    /** This service in the language of the app. */
+    private val words get() = Languages.speaking(this)
+
     private val scope: CoroutineScope = MainScope()
     private lateinit var notifications: NotificationManager
     private var multicast: WifiManager.MulticastLock? = null
@@ -133,23 +136,23 @@ class LinkService : Service() {
     private fun createChannels() {
         notifications.createNotificationChannels(
             listOf(
-                NotificationChannel(CHANNEL_STATUS, getString(R.string.channel_status), NotificationManager.IMPORTANCE_MIN),
-                NotificationChannel(CHANNEL_EVENTS, getString(R.string.channel_events), NotificationManager.IMPORTANCE_DEFAULT),
-                NotificationChannel(CHANNEL_RING, getString(R.string.channel_ring), NotificationManager.IMPORTANCE_HIGH)
+                NotificationChannel(CHANNEL_STATUS, words.getString(R.string.channel_status), NotificationManager.IMPORTANCE_MIN),
+                NotificationChannel(CHANNEL_EVENTS, words.getString(R.string.channel_events), NotificationManager.IMPORTANCE_DEFAULT),
+                NotificationChannel(CHANNEL_RING, words.getString(R.string.channel_ring), NotificationManager.IMPORTANCE_HIGH)
                     .apply { setSound(null, null) }, // the ringtone plays by itself, as loud as an alarm
             )
         )
     }
 
     private fun buildStatus(names: List<String>): Notification {
-        val text = if (names.isEmpty()) getString(R.string.status_looking) else getString(R.string.status_connected, names.joinToString())
+        val text = if (names.isEmpty()) words.getString(R.string.status_looking) else words.getString(R.string.status_connected, names.joinToString())
         val stop = PendingIntent.getService(this, 1, intent(this).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, CHANNEL_STATUS)
             .setSmallIcon(R.drawable.ic_barq_b_mono)
             .setContentTitle(text)
             .setContentIntent(openApp())
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, getString(R.string.disconnect), stop).build())
+            .addAction(Notification.Action.Builder(null, words.getString(R.string.disconnect), stop).build())
             .build()
     }
 
@@ -159,13 +162,13 @@ class LinkService : Service() {
     private fun onEvent(event: PcEvent) {
         when (event) {
             is PcEvent.Ring -> ring(event.pc)
-            is PcEvent.Ping -> show(getString(R.string.event_ping, event.pc), event.text)
+            is PcEvent.Ping -> show(words.getString(R.string.event_ping, event.pc), event.text)
             is PcEvent.Text -> {
                 getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(event.pc, event.text))
             }
-            is PcEvent.Link -> show(getString(R.string.event_link, event.pc), event.url, Intent(Intent.ACTION_VIEW, Uri.parse(event.url)))
-            is PcEvent.FileReceived -> show(getString(R.string.event_file, event.name), getString(R.string.event_file_place))
-            is PcEvent.FileFailed -> show(getString(R.string.event_file_failed, event.name), getString(R.string.try_again))
+            is PcEvent.Link -> show(words.getString(R.string.event_link, event.pc), event.url, Intent(Intent.ACTION_VIEW, Uri.parse(event.url)))
+            is PcEvent.FileReceived -> show(words.getString(R.string.event_file, event.name), words.getString(R.string.event_file_place))
+            is PcEvent.FileFailed -> show(words.getString(R.string.event_file_failed, event.name), words.getString(R.string.try_again))
             is PcEvent.PairingRefused, is PcEvent.PairingTimedOut, is PcEvent.ClocksDiffer, is PcEvent.Unpaired -> Unit // on screen
         }
     }
@@ -196,8 +199,8 @@ class LinkService : Service() {
         val stop = PendingIntent.getService(this, 2, intent(this).setAction(ACTION_SILENCE), PendingIntent.FLAG_IMMUTABLE)
         val note = Notification.Builder(this, CHANNEL_RING)
             .setSmallIcon(R.drawable.ic_ring)
-            .setContentTitle(getString(R.string.event_ring, pc))
-            .setContentText(getString(R.string.event_ring_stop))
+            .setContentTitle(words.getString(R.string.event_ring, pc))
+            .setContentText(words.getString(R.string.event_ring_stop))
             .setContentIntent(stop)
             .setDeleteIntent(stop)
             .build()

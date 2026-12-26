@@ -73,4 +73,11 @@
     <string name="share_sending">جارٍ الإرسال إلى %1$s</string>
     <string name="share_sent">تم الإرسال إلى %1$s</string>
     <string name="share_failed">تعذّر الإرسال إلى %1$s</string>
+    <string name="settings">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="language_phone">مثل لغة الهاتف</string>
+    <string name="language_ask">هل تريد تغيير اللغة إلى %1$s؟</string>
+    <string name="language_ask_text">لغة “%1$s” هي %2$s، ولغة هذا التطبيق %3$s.</string>
+    <string name="language_keep">إبقاء %1$s</string>
+    <string name="version">الإصدار %1$s</string>
 </resources>

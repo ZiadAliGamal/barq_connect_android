@@ -9,6 +9,8 @@ The Android app that links a phone with a Barq OS computer over the local networ
 - **Screen**: opens the computer's whole screen in a remote desktop app, through Barq OS' own Remote desktop.
 - **Files, links and text** both ways, also from "Share" in any app.
 - **Media** buttons for what plays on the computer, its battery, and ringing the computer or the phone to find it.
+- **82 choices of language**, in its settings. The app begins in English; when it connects to a computer that speaks another language, it asks
+  whether it should change to that one.
 
 Android 8 and newer. No account, no server: nothing leaves the local network.
 

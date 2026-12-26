@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accept">پەسەندکردن</string>
+    <string name="allow">ڕێگەدان</string>
+    <string name="back">گەڕانەوە</string>
+    <string name="cancel">پاشگەزبوونەوە</string>
+    <string name="clipboard">تەختەی لەبەرگرتنەوە</string>
+    <string name="connect">پەیوەستبوون</string>
+    <string name="connected">پەیوەستە</string>
+    <string name="disconnect">پچڕاندنی پەیوەندی</string>
+    <string name="empty_text">Barq Connect لە کۆمپیوتەری Barq OS پێبکە، و هەردوو ئامێرەکە بە هەمان Wi-Fi ـەوە ببەستەوە.</string>
+    <string name="files">پەڕگەکان</string>
+    <string name="keyboard">تەختەکلیل</string>
+    <string name="language">زمان</string>
+    <string name="language_ask">زمان بگۆڕدرێت بۆ %1$s؟</string>
+    <string name="language_ask_text">زمانی «%1$s» %2$s ـە. زمانی ئەم ئەپە %3$s ـە.</string>
+    <string name="language_keep">%1$s بهێڵەرەوە</string>
+    <string name="language_phone">وەک زمانی مۆبایلەکە</string>
+    <string name="next">دواتر</string>
+    <string name="not_connected">پەیوەست نییە</string>
+    <string name="open">کردنەوە</string>
+    <string name="pair">جووتکردن</string>
+    <string name="pause">ڕاگرتنی کاتی</string>
+    <string name="play">لێدان</string>
+    <string name="previous">پێشتر</string>
+    <string name="ring">ئەڵقە</string>
+    <string name="screen">ڕوونما</string>
+    <string name="settings">ڕێکخستنەکان</string>
+    <string name="status_connected">پەیوەست بوو بە %1$s</string>
+    <string name="touchpad">تەختەی دەستلێدان</string>
+    <string name="version">وەشانی %1$s</string>
+</resources>

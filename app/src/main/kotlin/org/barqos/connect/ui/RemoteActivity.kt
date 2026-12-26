@@ -16,7 +16,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
@@ -37,7 +36,7 @@ import org.barqos.connect.device.Pc
 import org.barqos.connect.device.SpecialKey
 
 /** The phone as the computer's touchpad, keyboard and media remote. */
-class RemoteActivity : AppCompatActivity() {
+class RemoteActivity : Window() {
     private val pcId by lazy { intent.getStringExtra(EXTRA_PC).orEmpty() }
     private val control by lazy { connect.control }
     private lateinit var keyboard: RemoteKeyboardView

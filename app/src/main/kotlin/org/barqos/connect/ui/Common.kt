@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import org.barqos.connect.Languages
 import org.barqos.connect.R
 import org.barqos.connect.connect
 import org.barqos.connect.device.Pc
@@ -90,7 +91,7 @@ fun sendFiles(context: Context, pc: Pc, files: List<OpenFile>) {
     val app = context.connect
     app.scope.launch {
         val isDelivered = app.control.deliver(pc.id, files)
-        val words = app.getString(if (isDelivered) R.string.share_sent else R.string.share_failed, pc.name)
+        val words = Languages.speaking(app).getString(if (isDelivered) R.string.share_sent else R.string.share_failed, pc.name)
         withContext(Dispatchers.Main) { Toast.makeText(app, words, Toast.LENGTH_SHORT).show() }
     }
 }

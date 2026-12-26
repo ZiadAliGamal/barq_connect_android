@@ -34,11 +34,14 @@ data class Identity(
     val protocolVersion: Int,
     val incomingCapabilities: List<String>,
     val outgoingCapabilities: List<String>,
+    /** What the device speaks, as "ar-EG". Our own addition, and only after TLS; others leave it out. */
+    val language: String? = null,
 ) {
     fun toPacket(): Packet =
         toShortPacket().withBody {
             put("incomingCapabilities", jsonArrayOf(incomingCapabilities))
             put("outgoingCapabilities", jsonArrayOf(outgoingCapabilities))
+            if (language != null) put("language", language)
         }
 
     /** The UDP broadcast. */
@@ -73,6 +76,7 @@ data class Identity(
                 protocolVersion = announcement.protocolVersion,
                 incomingCapabilities = packet.strings("incomingCapabilities"),
                 outgoingCapabilities = packet.strings("outgoingCapabilities"),
+                language = packet.string("language")?.takeIf(languagePattern::matches),
             )
         }
     }
@@ -109,6 +113,7 @@ data class Announcement(
     }
 }
 
+private val languagePattern = Regex("^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8}){0,7}$")
 private val deviceIdPattern = Regex("^[a-zA-Z0-9_-]{32,38}$")
 
 /** 32 to 38 characters of `[a-zA-Z0-9_-]`. */

@@ -27,6 +27,8 @@ data class Pc(
     val takesInput: Boolean = false,
     val players: List<String> = emptyList(),
     val player: PcPlayer? = null,
+    /** What the computer speaks, as "ar-EG"; null when it does not say. */
+    val language: String? = null,
 )
 
 /** Things worth a message to the user. */

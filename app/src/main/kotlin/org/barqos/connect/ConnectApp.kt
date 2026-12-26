@@ -28,6 +28,7 @@ class ConnectApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Languages.start(this)
         control // takes the registry's packets from the first connection on
     }
 }

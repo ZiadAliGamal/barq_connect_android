@@ -32,6 +32,14 @@
             android:layout_height="48dp"
             android:contentDescription="@string/add_by_address"
             android:src="@drawable/ic_add" />
+
+        <ImageButton
+            android:id="@+id/settings_button"
+            style="@style/Button.Icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings" />
     </LinearLayout>
 
     <LinearLayout

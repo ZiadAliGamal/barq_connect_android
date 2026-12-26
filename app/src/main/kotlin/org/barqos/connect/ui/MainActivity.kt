@@ -2,6 +2,7 @@
 package org.barqos.connect.ui
 
 import android.Manifest
+import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -14,7 +15,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
+import org.barqos.connect.Languages
 import org.barqos.connect.LinkService
 import org.barqos.connect.R
 import org.barqos.connect.connect
@@ -35,9 +36,10 @@ import org.barqos.connect.device.PairingStep
 import org.barqos.connect.device.Pc
 
 /** The computers this phone knows or sees, and the pairing with a new one. */
-class MainActivity : AppCompatActivity() {
+class MainActivity : Window() {
     private val registry by lazy { connect.registry }
     private val adapter = PcAdapter(::onOpen, ::onMain, ::onSecond)
+    private var question: Dialog? = null
     private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { onPermissions() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,6 +52,7 @@ class MainActivity : AppCompatActivity() {
             adapter = this@MainActivity.adapter
         }
         findViewById<View>(R.id.add_button).setOnClickListener { askAddress() }
+        findViewById<View>(R.id.settings_button).setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         findViewById<View>(R.id.allow_button).setOnClickListener { askPermissions.launch(missingPermissions()) }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -84,9 +87,35 @@ class MainActivity : AppCompatActivity() {
         show(registry.pcs.value)
     }
 
+    override fun onDestroy() {
+        question?.dismiss()
+        super.onDestroy()
+    }
+
     private fun show(pcs: List<Pc>) {
+        askLanguage(pcs)
         adapter.submitList(pcs)
         findViewById<View>(R.id.empty).isVisible = pcs.isEmpty() && LOCAL_NETWORK !in missingPermissions()
+    }
+
+    /** A computer that speaks another language: does the app want to as well? Asked once for each language. */
+    private fun askLanguage(pcs: List<Pc>) {
+        if (question?.isShowing == true) return
+        for (pc in pcs.filter { it.isPaired && it.isConnected }) {
+            val theirs = Languages.offer(this, pc.language) ?: continue
+            val name = Languages.nameOf(theirs)
+            val mine = Languages.nameOf(Languages.locale(this).toLanguageTag())
+            // Who does not read the one may read the other.
+            val again = Languages.speaking(this, theirs).getString(R.string.language_ask, name)
+            question = MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.language_ask, name))
+                .setMessage(getString(R.string.language_ask_text, pc.name, name, mine) + "\n\n" + again)
+                .setPositiveButton(name) { _, _ -> Languages.set(this, theirs) }
+                .setNegativeButton(getString(R.string.language_keep, mine)) { _, _ -> Languages.keep(this, theirs) }
+                .setCancelable(false)
+                .show()
+            return
+        }
     }
 
     private fun onOpen(pc: Pc) {
