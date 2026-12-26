@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind a computer's icon: blue while it is connected. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true"><shape android:shape="oval"><solid android:color="@color/barq_royal" /></shape></item>
+    <item><shape android:shape="oval"><solid android:color="@color/panel_inset" /></shape></item>
+</selector>

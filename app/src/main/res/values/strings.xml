@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Barq Connect</string>
+    <string name="share_label">Send to computer</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="try_again">Send it again</string>
+    <string name="channel_status">Connection</string>
+    <string name="channel_events">From the computer</string>
+    <string name="channel_ring">Find my phone</string>
+    <string name="status_looking">Looking for your computer</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="event_ping">Ping from %1$s</string>
+    <string name="event_link">Link from %1$s</string>
+    <string name="event_text">Text from %1$s copied</string>
+    <string name="event_file">%1$s received</string>
+    <string name="event_file_place">In Download/Barq Connect</string>
+    <string name="event_file_failed">%1$s did not arrive</string>
+    <string name="event_ring">%1$s is looking for this phone</string>
+    <string name="event_ring_stop">Tap to stop the sound</string>
+    <string name="pairing_refused">%1$s declined the pairing</string>
+    <string name="pairing_timed_out">%1$s did not answer in time</string>
+    <string name="pairing_clocks">The clocks of this phone and %1$s differ too much. Set both to automatic time.</string>
+    <string name="pairing_ended">%1$s is no longer paired</string>
+    <string name="add_by_address">Add by address</string>
+    <string name="address_text">The computer’s IP address is in its Settings, under Network.</string>
+    <string name="address_hint" translatable="false">192.168.1.20</string>
+    <string name="connect">Connect</string>
+    <string name="permission_title">Allow access to your network</string>
+    <string name="permission_text">The phone reaches your computer over Wi-Fi. Nothing goes through the internet.</string>
+    <string name="allow">Allow</string>
+    <string name="empty_title">Looking for computers</string>
+    <string name="empty_text">Turn on Barq Connect on the Barq OS computer, and connect both devices to the same Wi-Fi.</string>
+    <string name="pair">Pair</string>
+    <string name="accept">Accept</string>
+    <string name="control">Control</string>
+    <string name="unpair">Unpair</string>
+    <string name="unpair_title">Unpair %1$s?</string>
+    <string name="unpair_text">You can pair again at any time.</string>
+    <string name="pair_ready">Ready to pair</string>
+    <string name="pair_asking">Wants to pair. Accept if it shows the same code.</string>
+    <string name="pair_waiting">Accept on the computer if it shows the same code.</string>
+    <string name="connected">Connected</string>
+    <string name="connected_battery">Connected · battery %1$s</string>
+    <string name="not_connected">Not connected</string>
+    <string name="touchpad">Touchpad</string>
+    <string name="hint_touchpad">Slide to move, tap to click.\nTwo fingers scroll, and a tap with two is a right click.\nTap and slide to drag.\nHold Win to use it with another key.</string>
+    <string name="win_held">Win is held for the next key</string>
+    <string name="hint_disconnected">The computer is not connected. It connects again by itself.</string>
+    <string name="hint_unsupported">This computer does not take a remote touchpad.</string>
+    <string name="hint_switch_off">Remote control is off on the computer. Open Barq Connect there and turn on “Control this computer from the phone”.</string>
+    <string name="left_click">Left click</string>
+    <string name="right_click">Right click</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="screen">Screen</string>
+    <string name="files">Files</string>
+    <string name="clipboard">Clipboard</string>
+    <string name="ring">Ring</string>
+    <string name="ringing">The computer is ringing</string>
+    <string name="clipboard_empty">Nothing is copied on this phone</string>
+    <string name="clipboard_sent">Sent to the computer’s clipboard</string>
+    <string name="files_sending">Sending the files</string>
+    <string name="files_unreadable">The files could not be read</string>
+    <string name="screen_title">Show the computer’s screen</string>
+    <string name="screen_text">Turn on Remote Desktop in the computer’s Settings first. The screen opens in your remote desktop app, which asks for your user name and password.</string>
+    <string name="screen_no_app">Install a remote desktop app that opens .rdp files</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="share_no_pc">No computer is connected</string>
+    <string name="share_sending">Sending to %1$s</string>
+    <string name="share_sent">Sent to %1$s</string>
+    <string name="share_failed">Could not send to %1$s</string>
+
+    <!-- What is printed on the keys of a keyboard, in every language. -->
+    <string name="key_ctrl" translatable="false">Ctrl</string>
+    <string name="key_alt" translatable="false">Alt</string>
+    <string name="key_shift" translatable="false">Shift</string>
+    <string name="key_win" translatable="false">Win</string>
+    <string name="key_esc" translatable="false">Esc</string>
+    <string name="key_tab" translatable="false">Tab</string>
+    <string name="key_left" translatable="false">←</string>
+    <string name="key_down" translatable="false">↓</string>
+    <string name="key_up" translatable="false">↑</string>
+    <string name="key_right" translatable="false">→</string>
+    <string name="key_enter" translatable="false">Enter</string>
+    <string name="key_delete" translatable="false">Del</string>
+    <string name="key_home" translatable="false">Home</string>
+    <string name="key_end" translatable="false">End</string>
+    <string name="key_page_up" translatable="false">PgUp</string>
+    <string name="key_page_down" translatable="false">PgDn</string>
+</resources>

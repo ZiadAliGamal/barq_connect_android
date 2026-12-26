@@ -1,0 +1,65 @@
+# Builds the phone app, signs it and puts it in the releases of this repository, where the QR code of the computer's phone
+# panel leads. It runs only when somebody starts it by hand: Actions > Release the app > Run workflow.
+# It needs one secret: BARQ_APK_KEY, a private key and its certificate as PEM text. An installed app only takes updates that
+# are signed with the same key, so keep it.
+name: Release the app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The signing key
+        env:
+          KEY: ${{ secrets.BARQ_APK_KEY }}
+        run: |
+          if ! grep -q "PRIVATE KEY" <<< "$KEY"; then
+            echo "::error::Add the secret BARQ_APK_KEY first: README.md"
+            exit 1
+          fi
+          mkdir -m 700 "$HOME/apk-key"
+          cd "$HOME/apk-key"
+          umask 077
+          printf '%s\n' "$KEY" | tr -d '\r' > key.pem
+          openssl pkcs8 -topk8 -nocrypt -outform DER -in key.pem -out key.pk8
+          openssl x509 -in key.pem -out cert.pem
+
+      - name: The source
+        run: |
+          git clone -q "https://github.com/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+
+      - name: The app
+        run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          sdkmanager=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          "$sdkmanager" "build-tools;37.0.0" "platforms;android-37.0" >/dev/null
+          ./gradlew --console=plain testDebugUnitTest assembleRelease
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          tools=$ANDROID_HOME/build-tools/37.0.0
+          "$tools/zipalign" -f -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk "BarqConnect-$version.apk"
+          "$tools/apksigner" sign --key "$HOME/apk-key/key.pk8" --cert "$HOME/apk-key/cert.pem" "BarqConnect-$version.apk"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: The release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "BarqConnect-$VERSION.apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Barq Connect $VERSION" --notes "For Android 8 and newer. Open the file on the phone to install it."
+
+      - name: The key goes
+        if: always()
+        run: rm -rf "$HOME/apk-key"

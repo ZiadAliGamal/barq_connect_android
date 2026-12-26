@@ -1,0 +1,23 @@
+[versions]
+agp = "9.3.2"
+coroutines = "1.10.2"
+activity = "1.13.0"
+lifecycle = "2.10.0"
+appcompat = "1.8.0"
+recyclerview = "1.4.0"
+material = "1.14.0"
+junit = "4.13.2"
+robolectric = "4.18"
+
+[libraries]
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+activity = { module = "androidx.activity:activity", version.ref = "activity" }
+lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "lifecycle" }
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

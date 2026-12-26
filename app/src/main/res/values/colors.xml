@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Barq OS' palette. -->
+    <color name="barq_royal">#2563EB</color>
+    <color name="barq_indigo">#3B5BFF</color>
+    <color name="barq_cyan">#22D3EE</color>
+    <color name="barq_sky">#38BDF8</color>
+    <color name="barq_ink">#1E293B</color>
+    <color name="barq_night">#0F172A</color>
+    <color name="barq_white">#FFFFFF</color>
+
+    <!-- What the screens use; values-night has the dark ones. -->
+    <color name="screen">#F1F5F9</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="panel_inset">#F1F5F9</color>
+    <color name="taskbar">#F2F8FAFC</color>
+    <color name="hairline">#E2E8F0</color>
+    <color name="text">#1E293B</color>
+    <color name="text_muted">#64748B</color>
+    <color name="accent_text">#2563EB</color>
+    <color name="accent_soft">#DBEAFE</color>
+    <color name="hover">#141E293B</color>
+
+    <!-- The rest of Material's color roles. What a theme leaves out is purple: switches, dialogs, menus, buttons. -->
+    <color name="primary_container">#DBEAFE</color>
+    <color name="on_primary_container">#1E3A8A</color>
+    <color name="secondary">#475569</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#E2E8F0</color>
+    <color name="on_secondary_container">#1E293B</color>
+    <color name="tertiary">#0E7490</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#CFFAFE</color>
+    <color name="on_tertiary_container">#164E63</color>
+    <color name="error">#DC2626</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FEE2E2</color>
+    <color name="on_error_container">#7F1D1D</color>
+    <color name="outline">#94A3B8</color>
+    <color name="outline_soft">#CBD5E1</color>
+    <color name="surface_lowest">#FFFFFF</color>
+    <color name="surface_low">#F8FAFC</color>
+    <color name="surface_middle">#F1F5F9</color>
+    <color name="surface_high">#E9EFF6</color>
+    <color name="surface_highest">#E2E8F0</color>
+    <color name="surface_dim">#D8E1EC</color>
+    <color name="inverse">#1E293B</color>
+    <color name="on_inverse">#F1F5F9</color>
+    <color name="primary_on_inverse">#93C5FD</color>
+</resources>
