@@ -117,11 +117,23 @@ fun rdpFile(address: String): String = listOf(
     "dynamic resolution:i:1",
 ).joinToString("\r\n", postfix = "\r\n")
 
-/** What opens the computer's screen, in the remote desktop app the user has. */
+private const val REMOTE_DESKTOP = "application/x-rdp"
+
+/** The remote desktop app that Microsoft gives away, for a phone without any. */
+val screenAppIntent: Intent get() = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.microsoft.rdc.androidx"))
+
+/** Apps for [files] of remote desktops: an app that takes [anything] as well, like a terminal, would only save the file. */
+fun screenApps(files: List<String>, anything: List<String>): List<String> = files.distinct() - anything.toSet()
+
+private fun appsFor(context: Context, uri: Uri, type: String): List<String> =
+    context.packageManager.queryIntentActivities(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type), 0).map { it.activityInfo.packageName }
+
+/** What opens the computer's screen, in the remote desktop app the user has. Without a package when there is no such app. */
 fun screenIntent(context: Context, pc: Pc): Intent? {
     val address = pc.address ?: return null
     val folder = File(context.cacheDir, "rdp").apply { mkdirs() }
     val file = File(folder, "barq-pc.rdp").apply { writeText(rdpFile(address)) }
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-    return Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/x-rdp").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    val apps = screenApps(appsFor(context, uri, REMOTE_DESKTOP), appsFor(context, uri, "application/x-barq-unknown"))
+    return Intent(Intent.ACTION_VIEW).setDataAndType(uri, REMOTE_DESKTOP).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).setPackage(apps.firstOrNull())
 }

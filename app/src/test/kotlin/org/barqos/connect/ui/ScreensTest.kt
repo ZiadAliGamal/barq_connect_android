@@ -106,4 +106,10 @@ class ScreensTest {
         assertTrue("prompt for credentials:i:1" in lines)
         assertTrue(lines.none { it.startsWith("password") })
     }
+
+    @Test
+    fun `the screen is not given to an app that takes every file`() {
+        assertEquals(listOf("desktop"), screenApps(listOf("terminal", "desktop", "desktop"), listOf("terminal", "files")))
+        assertEquals(emptyList<String>(), screenApps(listOf("terminal"), listOf("terminal")))
+    }
 }

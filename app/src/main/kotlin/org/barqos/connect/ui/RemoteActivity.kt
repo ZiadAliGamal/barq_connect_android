@@ -191,8 +191,10 @@ class RemoteActivity : Window() {
             .setTitle(R.string.screen_title)
             .setMessage(R.string.screen_text)
             .setPositiveButton(R.string.open) { _, _ ->
+                val isReady = open.`package` != null
+                if (!isReady) say(R.string.screen_no_app)
                 try {
-                    startActivity(open)
+                    startActivity(if (isReady) open else screenAppIntent)
                 } catch (_: ActivityNotFoundException) {
                     say(R.string.screen_no_app)
                 }
